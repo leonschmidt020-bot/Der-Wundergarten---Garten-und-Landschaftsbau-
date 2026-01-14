@@ -3,6 +3,9 @@ import { generateGardenImage } from '../../services/geminiService';
 import { AspectRatio, ImageSize } from '../../types';
 import { ImageIcon, Loader2 } from 'lucide-react';
 
+const aspectRatioOptions = Object.entries(AspectRatio);
+const imageSizeOptions = Object.entries(ImageSize);
+
 const InspirationGenerator: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>(AspectRatio.LANDSCAPE_16_9);
@@ -58,7 +61,7 @@ const InspirationGenerator: React.FC = () => {
               onChange={(e) => setAspectRatio(e.target.value as AspectRatio)}
               className="w-full p-3 border border-gray-300 rounded-2xl bg-white"
             >
-              {Object.entries(AspectRatio).map(([key, value]) => (
+              {aspectRatioOptions.map(([key, value]) => (
                 <option key={key} value={value}>{value}</option>
               ))}
             </select>
@@ -70,7 +73,7 @@ const InspirationGenerator: React.FC = () => {
               onChange={(e) => setSize(e.target.value as ImageSize)}
               className="w-full p-3 border border-gray-300 rounded-2xl bg-white"
             >
-              {Object.entries(ImageSize).map(([key, value]) => (
+              {imageSizeOptions.map(([key, value]) => (
                 <option key={key} value={value}>{value}</option>
               ))}
             </select>
