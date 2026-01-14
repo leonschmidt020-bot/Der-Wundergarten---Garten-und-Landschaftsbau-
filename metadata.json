@@ -1,5 +1,9 @@
 {
-  "name": "Der Wundergarten",
-  "description": "Professioneller Garten- und Landschaftsbau in Detmold. Beratung, Planung, Ausführung und Pflege aus einer Hand.",
-  "requestFramePermissions": []
+  "name": "Copy of Copy of Plantagengrill - Der Goldene Imbiss",
+  "description": "Die offizielle Website vom Plantagengrill in Detmold with AI Assistant Fritzi.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ]
 }
