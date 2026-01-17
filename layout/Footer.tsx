@@ -1,7 +1,19 @@
 import React from 'react';
-import { Leaf, Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
+import { Leaf, Phone, Mail, MapPin } from 'lucide-react';
+import { contactInfo, footerLinks } from '../data/general';
 
-const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate?: (page: string) => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const handleLinkClick = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    if (onNavigate && id) {
+      onNavigate(id);
+    }
+  };
+
   return (
     <footer className="bg-primary-950 text-white pt-20 pb-10 border-t border-primary-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,15 +36,15 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-gray-300">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent mt-1 shrink-0" />
-                <span>Stoddartstraße 95<br/>32758 Detmold</span>
+                <span>{contactInfo.address.street}<br/>{contactInfo.address.zipCity}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
-                <a href="tel:0523265024" className="hover:text-white transition-colors">05232 / 65024</a>
+                <a href={`tel:${contactInfo.phoneClean}`} className="hover:text-white transition-colors">{contactInfo.phone}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
-                <a href="mailto:der_wundergarten@hotmail.de" className="hover:text-white transition-colors">der_wundergarten@hotmail.de</a>
+                <a href={`mailto:${contactInfo.email}`} className="hover:text-white transition-colors">{contactInfo.email}</a>
               </li>
             </ul>
           </div>
@@ -41,10 +53,17 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="font-bold text-lg mb-6 uppercase tracking-wider text-accent">Links</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-accent transition-colors">Startseite</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Leistungen</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Über Uns</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Kontakt</a></li>
+              {footerLinks.quickLinks.map(link => (
+                <li key={link.id}>
+                  <a
+                    href="#"
+                    onClick={(e) => handleLinkClick(e, link.id)}
+                    className="hover:text-accent transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -54,15 +73,15 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-gray-400">
               <li className="flex justify-between">
                 <span>Mo - Fr:</span>
-                <span>08:00 - 18:00</span>
+                <span>{contactInfo.hours.weekdays.replace('Mo - Fr: ', '')}</span>
               </li>
               <li className="flex justify-between">
                 <span>Samstag:</span>
-                <span>Nach Vereinbarung</span>
+                <span>{contactInfo.hours.saturday}</span>
               </li>
               <li className="flex justify-between">
                 <span>Sonntag:</span>
-                <span>Geschlossen</span>
+                <span>{contactInfo.hours.sunday}</span>
               </li>
             </ul>
           </div>
@@ -71,8 +90,9 @@ const Footer: React.FC = () => {
         <div className="border-t border-primary-900 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
           <p>&copy; 2026 Der Wundergarten. Alle Rechte vorbehalten.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white transition-colors">Impressum</a>
-            <a href="#" className="hover:text-white transition-colors">Datenschutz</a>
+            {footerLinks.legal.map(link => (
+              <a key={link.label} href={link.url} className="hover:text-white transition-colors">{link.label}</a>
+            ))}
           </div>
         </div>
       </div>

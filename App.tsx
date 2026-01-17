@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import Navigation from './components/Navigation';
-import Home from './components/Home';
-import Services from './components/Services';
-import About from './components/About';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import FloatingCallButton from './components/FloatingCallButton';
+import Navigation from './layout/Navigation';
+import Footer from './layout/Footer';
+import FloatingCallButton from './layout/FloatingCallButton';
+import { routes } from './data/routes';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -20,22 +17,16 @@ function App() {
   }, [currentPage]);
 
   const handleNavigate = (page: string) => {
+    // Map 'about' to 'philosophy' if needed or vice versa, to ensure consistency
+    // The previous app used 'philosophy' for About page.
+    // Navigation items use 'philosophy'.
+    // routes has both.
     setCurrentPage(page);
   };
 
   const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <Home onNavigate={handleNavigate} />;
-      case 'services':
-        return <Services onNavigate={handleNavigate} />;
-      case 'philosophy':
-        return <About />;
-      case 'contact':
-        return <Contact />;
-      default:
-        return <Home onNavigate={handleNavigate} />;
-    }
+    const Component = routes[currentPage] || routes['home'];
+    return <Component onNavigate={handleNavigate} />;
   };
 
   return (
@@ -44,7 +35,7 @@ function App() {
       <main className="flex-grow pt-[104px] md:pt-[120px] w-full">
         {renderPage()}
       </main>
-      <Footer />
+      <Footer onNavigate={handleNavigate} />
       <FloatingCallButton />
     </div>
   );
