@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Mail, Leaf, Clock, MapPin } from 'lucide-react';
+import { navigationItems } from '../data/navigation';
+import { contactInfo } from '../data/general';
 
 interface NavigationProps {
   currentPage: string;
@@ -18,32 +20,25 @@ const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { id: 'home', label: 'Startseite' },
-    { id: 'services', label: 'Leistungen' },
-    { id: 'philosophy', label: 'Über Uns' },
-    { id: 'contact', label: 'Kontakt' },
-  ];
-
   return (
     <div className="fixed w-full top-0 z-50 flex flex-col">
-      {/* Top Bar - Dark Green - Hidden on Mobile Scroll */}
+      {/* Top Bar */}
       <div className={`bg-primary-950 text-white text-sm py-2 px-4 transition-all duration-300 ${scrolled ? '-mt-10 md:mt-0' : 'block'}`}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-6">
-             <a href="tel:0523265024" className="flex items-center gap-2 hover:text-accent transition-colors">
-               <Phone className="w-4 h-4 text-accent" /> 05232 / 65024
+             <a href={`tel:${contactInfo.phoneClean}`} className="flex items-center gap-2 hover:text-accent transition-colors">
+               <Phone className="w-4 h-4 text-accent" /> {contactInfo.phone}
              </a>
-             <a href="mailto:der_wundergarten@hotmail.de" className="hidden md:flex items-center gap-2 hover:text-accent transition-colors">
-               <Mail className="w-4 h-4 text-accent" /> der_wundergarten@hotmail.de
+             <a href={`mailto:${contactInfo.email}`} className="hidden md:flex items-center gap-2 hover:text-accent transition-colors">
+               <Mail className="w-4 h-4 text-accent" /> {contactInfo.email}
              </a>
           </div>
           <div className="hidden md:flex items-center gap-6 text-gray-300">
             <span className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-accent" /> Mo-Fr: 08:00 - 18:00
+              <Clock className="w-4 h-4 text-accent" /> {contactInfo.hours.weekdays}
             </span>
             <span className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-accent" /> Detmold & Umgebung
+              <MapPin className="w-4 h-4 text-accent" /> {contactInfo.address.zipCity}
             </span>
           </div>
         </div>
@@ -68,7 +63,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
             
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-1">
-              {navLinks.map((link) => (
+              {navigationItems.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => onNavigate(link.id)}
@@ -79,7 +74,6 @@ const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
                   }`}
                 >
                   {link.label}
-                  {/* Small dot instead of underline for rounder feel */}
                   <span className={`absolute bottom-1 left-1/2 w-1.5 h-1.5 rounded-full bg-accent transform -translate-x-1/2 transition-transform duration-300 ${currentPage === link.id ? 'scale-100' : 'scale-0 group-hover:scale-100'}`}></span>
                 </button>
               ))}
@@ -109,7 +103,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
         {isOpen && (
           <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl rounded-b-3xl">
             <div className="px-4 pt-2 pb-6 space-y-2">
-              {navLinks.map((link) => (
+              {navigationItems.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => {

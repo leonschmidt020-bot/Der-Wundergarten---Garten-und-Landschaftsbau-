@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock } from 'lucide-react';
+import { openingHoursConfig } from '../data/openingHours';
 
 const OpeningStatus: React.FC = () => {
   const [status, setStatus] = useState<{ isOpen: boolean; text: string; color: string }>({ 
@@ -16,9 +16,7 @@ const OpeningStatus: React.FC = () => {
       const minute = now.getMinutes();
       const currentTime = hour + minute / 60;
 
-      // Opening hours: Mon-Fri 08:00 - 18:00
-      const openHour = 8;
-      const closeHour = 18;
+      const { open: openHour, close: closeHour } = openingHoursConfig.hours;
       
       const isWeekday = day >= 1 && day <= 5;
       const isOpenNow = isWeekday && currentTime >= openHour && currentTime < closeHour;
@@ -29,34 +27,34 @@ const OpeningStatus: React.FC = () => {
         
         let timeText = '';
         if (remainingHours > 0) {
-             timeText = `noch ${remainingHours} Std. geöffnet`;
+             timeText = openingHoursConfig.text.remainingHours.replace('{hours}', remainingHours.toString());
         } else {
-             timeText = `noch ${remainingMinutes} Min. geöffnet`;
+             timeText = openingHoursConfig.text.remainingMinutes.replace('{minutes}', remainingMinutes.toString());
         }
 
         setStatus({
           isOpen: true,
-          text: `Geöffnet • ${timeText}`,
+          text: `${openingHoursConfig.text.open} • ${timeText}`,
           color: 'bg-green-500'
         });
       } else {
         // Closed
         let nextOpenText = '';
         if (day === 5 && currentTime >= closeHour) { // Friday after 18:00
-             nextOpenText = 'Öffnet Montag 08:00';
+             nextOpenText = openingHoursConfig.text.opensMonday;
         } else if (day === 6 || day === 0) { // Weekend
-             nextOpenText = 'Öffnet Montag 08:00';
+             nextOpenText = openingHoursConfig.text.opensMonday;
         } else if (currentTime < openHour) { // Weekday morning
              const hoursUntilOpen = Math.floor(openHour - currentTime);
-             nextOpenText = `Öffnet in ${hoursUntilOpen} Std.`;
+             nextOpenText = openingHoursConfig.text.opensIn.replace('{hours}', hoursUntilOpen.toString());
         } else { // Weekday evening
-             nextOpenText = 'Öffnet morgen 08:00';
+             nextOpenText = openingHoursConfig.text.opensTomorrow;
         }
 
         setStatus({
           isOpen: false,
-          text: `Geschlossen • ${nextOpenText}`,
-          color: 'bg-red-500' // Using red/gray for closed state, keeping it subtle
+          text: `${openingHoursConfig.text.closed} • ${nextOpenText}`,
+          color: 'bg-red-500'
         });
       }
     };

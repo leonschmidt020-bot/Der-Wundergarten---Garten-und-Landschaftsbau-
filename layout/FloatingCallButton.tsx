@@ -1,10 +1,11 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
+import { contactInfo } from '../data/general';
 
 const FloatingCallButton: React.FC = () => {
   return (
     <a
-      href="tel:0523265024"
+      href={`tel:${contactInfo.phoneClean}`}
       className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-primary-950 hover:bg-primary-900 text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-105 group border-2 border-primary-800"
       aria-label="Sofort anrufen"
     >
